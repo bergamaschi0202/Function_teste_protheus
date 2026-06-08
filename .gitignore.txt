@@ -1,0 +1,11 @@
+# VS Code
+.vscode/
+
+# Arquivos temporários
+*.log
+*.tmp
+*.bak
+
+# Sistema
+Thumbs.db
+.DS_Store
