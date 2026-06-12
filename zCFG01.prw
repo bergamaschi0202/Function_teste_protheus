@@ -12,10 +12,7 @@ Teste de Cadastro da Tabela ZC1
 @since 08/06/2026
 @version 1.0
 @type function
-@obs Codigo gerado automaticamente pelo Autumn Code Maker
-@see http://autumncodemaker.com
 /*/
-
 User Function zCFG01()
 	Local aArea   := FWGetArea()
 	Local oBrowse
@@ -42,14 +39,10 @@ Menu de opcoes na funcao zCFG01
 @since 08/06/2026
 @version 1.0
 @type function
-@obs Codigo gerado automaticamente pelo Autumn Code Maker
-@see http://autumncodemaker.com
 /*/
-
 Static Function MenuDef()
 	Local aRotina := {}
 
-	//Adicionando opcoes do menu
 	ADD OPTION aRotina TITLE "Visualizar" ACTION "VIEWDEF.zCFG01" OPERATION 1 ACCESS 0
 	ADD OPTION aRotina TITLE "Incluir" ACTION "VIEWDEF.zCFG01" OPERATION 3 ACCESS 0
 	ADD OPTION aRotina TITLE "Alterar" ACTION "VIEWDEF.zCFG01" OPERATION 4 ACCESS 0
@@ -64,10 +57,7 @@ Modelo de dados na funcao zCFG01
 @since 08/06/2026
 @version 1.0
 @type function
-@obs Codigo gerado automaticamente pelo Autumn Code Maker
-@see http://autumncodemaker.com
 /*/
-
 Static Function ModelDef()
 	Local oStruct := FWFormStruct(1, cAliasMVC)
 	Local oModel
@@ -75,8 +65,6 @@ Static Function ModelDef()
 	Local bPos := Nil
 	Local bCancel := Nil
 
-
-	//Cria o modelo de dados para cadastro
 	oModel := MPFormModel():New("zCFG01M", bPre, bPos, /*bCommit*/, bCancel)
 	oModel:AddFields("ZC1MASTER", /*cOwner*/, oStruct)
 	oModel:SetDescription("Modelo de dados - " + cTitulo)
@@ -90,16 +78,12 @@ Visualizacao de dados na funcao zCFG01
 @since 08/06/2026
 @version 1.0
 @type function
-@obs Codigo gerado automaticamente pelo Autumn Code Maker
-@see http://autumncodemaker.com
 /*/
-
 Static Function ViewDef()
 	Local oModel := FWLoadModel("zCFG01")
 	Local oStruct := FWFormStruct(2, cAliasMVC)
 	Local oView
 
-	//Cria a visualizacao do cadastro
 	oView := FWFormView():New()
 	oView:SetModel(oModel)
 	oView:AddField("VIEW_ZC1", oStruct, "ZC1MASTER")
